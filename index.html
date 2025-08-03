@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Botón con Animación - Tailwind</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Animación personalizada usando @keyframes */
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    @keyframes pulseOnce {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+    }
+
+    .active-pulse:active {
+      animation: pulseOnce 0.3s ease-in-out;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen bg-gray-100 space-y-12">
+
+  <!-- Botón animado -->
+  <button class="bg-blue-500 text-white font-semibold py-3 px-8 rounded-lg
+                 transform transition duration-300 ease-in-out
+                 hover:bg-blue-600 hover:scale-105 
+                 active:scale-95 active:bg-blue-700 
+                 shadow-md hover:shadow-lg
+                 fade-in-up active-pulse">
+    Haz clic aquí
+  </button>
+
+  <!-- Tarjeta interactiva -->
+  <div class="bg-white w-80 p-6 rounded-xl shadow-lg transform transition 
+              hover:scale-105 hover:rotate-1 hover:shadow-2xl 
+              fade-in-up delay-200">
+    <h2 class="text-xl font-bold text-gray-800 mb-2">Tarjeta Interactiva</h2>
+    <p class="text-gray-600 mb-4">Pasa el mouse por encima para ver la animación. Ideal para mostrar contenido destacado.</p>
+    <button class="bg-green-500 text-white py-2 px-4 rounded-md 
+                   hover:bg-green-600 transition duration-300">
+      Ver más
+    </button>
+  </div>
+
+</body>
+</html>
